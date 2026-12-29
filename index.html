@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>It's not me</title>
+<meta name="description" content="Tap what people did today and get an itemised receipt. You start with 100 points of patience. Other people spend them.">
+<meta property="og:type" content="website"><meta property="og:title" content="It's not me. I have receipts."><meta property="og:description" content="You start each day with 100 points of patience. Other people spend them.">
+<meta property="og:url" content="https://USERNAME.github.io/receipts/"><meta property="og:image" content="https://USERNAME.github.io/receipts/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'self' 'unsafe-inline';style-src 'self' 'unsafe-inline';img-src 'self' data: blob:;object-src 'none';base-uri 'none'">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#ffb0d0"><meta name="apple-mobile-web-app-title" content="It's not me">
+<style>
+@font-face{font-family:Shrikhand;font-display:swap;src:url(shrikhand.woff2) format("woff2")}
+@font-face{font-family:"Courier Prime";font-weight:400;font-display:swap;src:url(courier-400.woff2) format("woff2")}
+@font-face{font-family:"Courier Prime";font-weight:700;font-display:swap;src:url(courier-700.woff2) format("woff2")}
+@font-face{font-family:"DM Sans";font-weight:100 1000;font-display:swap;src:url(dm-sans-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1EFF,U+20A0-20CF}
+@font-face{font-family:"DM Sans";font-weight:100 1000;font-display:swap;src:url(dm-sans.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2212}
+</style>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffb0d0,#360922);--row:light-dark(#ffd2e4,#541337);--ink:light-dark(#26040f,#ffe4ef);--mut:light-dark(#6b2342,#e3a5c0);--line:light-dark(#e87dab,#7d2a55);--red:#cf0029;--sun:#ffe04a;--pap:light-dark(#fffdfc,#f6e9ee)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "DM Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:90px}
+h1,h2{font-family:Shrikhand,Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}h1{font-size:clamp(2.2rem,8vw,3.6rem)}h2{font-size:1.75rem}h3,p{margin:0}p{max-width:65ch}
+.w{width:min(100% - 32px,1080px);margin-inline:auto}.st{display:grid;gap:14px;align-content:start}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.s{font-size:.92rem;color:var(--mut)}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;min-height:44px;border-radius:12px;padding:8px 14px}:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.p{background:var(--red);color:#fff;font-weight:700}.o{border:2px solid var(--ink);font-weight:700}
+.ch{border:2px solid var(--ink);border-radius:24px;font-weight:600;line-height:1.2}.ch[aria-pressed=true]{background:var(--sun);color:#26040f}
+input{min-height:46px;width:100%;font-size:16px;padding:8px 12px;border:2px solid var(--ink);border-radius:12px;background:var(--pap);color:#26040f}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+
+<div id="today" class="v w">
+<style>
+#today{display:grid;gap:26px;padding-block:22px}
+@media(min-width:820px){#today{grid-template-columns:minmax(0,1fr) 380px;gap:28px 48px}.rc{grid-column:2;grid-row:1/6;position:sticky;top:20px;align-self:start}}
+.rcp{background:var(--pap);color:#26040f;font:400 1rem/1.35 "Courier Prime",Courier,monospace;padding:24px 20px 34px;--z:10px;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/calc(2*var(--z)) 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/calc(2*var(--z)) 100%;display:grid;gap:9px}
+.rcp .c{text-align:center}.rcp h2{font-size:1.9rem}.rcp hr{border:0;border-top:2px dashed #26040f80;width:100%;margin:3px 0}.ln+.ln{margin-top:3px}
+.ln{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px}.ln small{grid-column:1/-1;font-size:.88rem;color:#7a4056}.ln b{white-space:nowrap}
+.tot{font-weight:700;font-size:1.35rem}.bar{height:14px;border:2px solid #26040f}.bar i{display:block;height:100%;background:#cf0029;transition:width .3s}
+.neg{color:#cf0029}.stamp{justify-self:center;border:4px solid #cf0029;color:#cf0029;font:400 1.3rem/1.1 Shrikhand,serif;padding:7px 14px;transform:rotate(-4deg);text-align:center;border-radius:6px;margin-block:6px}
+.new{animation:pr .3s ease-out}@keyframes pr{from{transform:translateY(-12px);opacity:0}}
+.of{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:8px}
+.of>div{display:flex;background:var(--row);border-radius:14px;overflow:hidden}.of button{border-radius:0;min-height:56px}.of .a{flex:1;display:flex;gap:10px;align-items:center;justify-content:space-between;text-align:start;font-weight:600;line-height:1.25}
+.of .a span:last-child{font:700 1.05rem "Courier Prime",monospace;flex:none}.of .on{background:var(--red);color:#fff}.of .m{width:50px;font-size:1.5rem;padding:0;border-inline-start:2px solid #ffffff55}.of .good{background:var(--sun);color:#26040f}.of .good .m{border-color:#26040f40}
+.cats{overflow-x:auto;display:flex;gap:8px;padding:3px 16px 8px;margin-inline:-16px;scrollbar-width:none}.cats button{flex:none}
+</style>
+<div class="st"><h1 id="hi">It's not me</h1><p id="sub"></p><div class="row"><button class="o" data-a="day" data-n="-1">Previous day</button><button class="o" data-a="day" data-n="1" id="nx">Next day</button></div></div>
+<div class="rc st"><div class="rcp" id="rcp"></div><div class="row"><button class="p" data-a="share">Save the receipt</button><button class="o" data-a="undo" id="un">Undo</button></div></div>
+<section class="st"><h2>What did they do?</h2><p class="s">One tap per crime. They repeat it, so can you.</p><div class="cats" id="cats"></div><div class="of" id="of"></div>
+<form id="add" class="st" hidden><label for="an">Describe the offence<input id="an" maxlength="60" placeholder="Hums. Just hums." autocomplete="off"></label><span>How bad?</span><div class="row" id="ap"></div><button class="p" style="justify-self:start">Put it on the list</button></form></section>
+<section class="st"><h2>Offender of the day</h2><div class="row" id="who"></div></section>
+<section class="st"><h2>How did you handle it?</h2><div class="row" id="rsp"></div></section>
+<section class="st"><h2>Refunds</h2><p class="s">For the rare person who behaved. We're strict, not unfair.</p><div class="of" id="good"></div></section>
+</div>
+
+<div id="evidence" class="v" hidden>
+<style>
+.ev{display:grid;gap:36px;padding-block:22px}.sign{background:var(--sun);color:#26040f;padding-block:26px}.sign .w{display:grid;gap:12px;justify-items:center;text-align:center}.sign b{font:400 clamp(5rem,22vw,8rem)/1 Shrikhand,serif;background:#fffdfc;padding:4px 34px 0;border:5px solid #26040f;border-radius:12px}.sign h1{font-size:clamp(1.7rem,6vw,2.6rem)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;max-width:520px}.cal span{text-align:center;font-size:.85rem;font-weight:600}.cal button{min-height:46px;padding:0;border-radius:8px;font-weight:700;border:2px dashed var(--line)}
+.cal [data-h="0"]{background:var(--pap);color:#26040f;border:0}.cal [data-h="1"]{background:light-dark(#ff86a9,#93305c);border:0}.cal [data-h="2"]{background:#ef3a5d;color:#26040f;border:0}.cal [data-h="3"]{background:#a30020;color:#fff;border:0}.cal [data-h="4"]{background:#26040f;color:var(--sun);border:2px solid var(--sun)}
+.bars{display:grid;gap:12px}.bars div{display:grid;gap:3px}.bars div p{display:flex;justify-content:space-between;gap:12px;font-weight:600;max-width:none}.bars i{display:block;height:18px;background:var(--red);border-radius:4px;min-width:4px}
+.g2{display:grid;gap:36px 48px}@media(min-width:820px){.g2{grid-template-columns:1fr 1fr}}
+.rev{background:var(--pap);color:#26040f;border-radius:4px;padding:22px 20px}.rev>div{border-top:1px solid #26040f40;padding-block:10px;display:grid;gap:2px}.rev b{color:var(--red)}
+details summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:700;text-decoration:underline}
+</style>
+<div class="sign"><div class="w"><h1>Days since the last incident</h1><b id="dn">0</b><p id="ds"></p></div></div>
+<div class="w ev"><div class="g2"><section class="st"><h2>Five weeks of this</h2><div class="cal" id="cal"></div><p class="s">Darker means less patience left. Tap a day to reopen the case.</p></section>
+<section class="st"><h2>Repeat offences</h2><div class="bars" id="top"></div></section></div>
+<div class="g2"><section class="st"><h2>Humanity's performance review</h2><div class="rev" id="rev"></div><button class="o" data-a="crev" style="justify-self:start">Copy the review</button></section>
+<section class="st"><h2>Usual offenders</h2><div class="bars" id="wt"></div><details><summary>Back up or destroy the evidence</summary><div class="st"><p id="priv" class="s"></p><div class="row"><button class="o" data-a="exp">Save a backup</button><button class="o" data-a="imp">Load a backup</button><input type="file" id="fi" accept=".json,application/json" hidden></div><button class="o" id="wp" data-a="wipe" style="justify-self:start">Delete everything</button></div></details></section></div></div>
+</div>
+
+<div id="replies" class="v w" hidden>
+<style>.rp{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}.rp>div{background:var(--row);border-radius:16px;padding:16px;display:grid;gap:10px;align-content:space-between}.rp q{font:400 1.25rem/1.2 Shrikhand,serif;quotes:none}#replies{padding-block:22px}</style>
+<div class="st"><h1>Say it nicely</h1><p>What you're thinking, translated into something you can send and stay employed.</p><div class="rp" id="rp"></div></div></div>
+</main>
+<style>
+#tabs{position:fixed;inset:auto 0 0;background:#26040f;z-index:5;padding-bottom:env(safe-area-inset-bottom,0)}#tabs div{display:grid;grid-template-columns:repeat(3,1fr);max-width:560px;margin:auto}#tabs a{color:#ffd2e4;text-decoration:none;font-weight:700;text-align:center;padding:17px 4px}#tabs a[aria-current]{color:var(--sun);box-shadow:inset 0 4px var(--sun)}
+#toast{position:fixed;left:50%;bottom:72px;transform:translateX(-50%);z-index:6;background:var(--pap);color:#26040f;border:3px solid #26040f;border-radius:12px;padding:10px 16px;font:700 1rem/1.3 "Courier Prime",monospace;width:max-content;max-width:calc(100% - 24px);pointer-events:none}
+dialog{border:0;border-radius:18px;padding:18px;background:var(--bg);color:var(--ink);width:min(100% - 24px,460px);max-height:90vh;overflow:auto}dialog::backdrop{background:#26040fcc}dialog img{width:100%;display:block}
+</style>
+<nav id="tabs" aria-label="Sections"><div><a href="#today">Today</a><a href="#evidence">Evidence</a><a href="#replies">Say it nicely</a></div></nav>
+<div id="toast" role="status" hidden></div><dialog id="dlg" aria-label="Your receipt"></dialog>
+<script>
+{
+/* id: [offence, price in patience, receipt remark]. Ids are saved in logs: never change them. */
+const CAT={
+work:['Work',{
+replyall:['Hit reply all',8,'All 214 of us are thrilled.'],asap:['Marked it urgent. It was not.',7,'Everything is on fire, apparently.'],hi:['Messaged “hi” and nothing else',9,'Suspense is not a workflow.'],read:['Asked what the email already says',7,'Paragraph one. Line one.'],fri:['Sent it Friday at 16:58',11,'“No rush” was included.'],credit:['Took credit for my work',15,'Brave. Creative, too.'],quick:['“Quick question”',6,'It was neither.'],follow:['Followed up after nine minutes',8,'I aged visibly.'],explain:['Explained my own job to me',14,'So that’s what I do.'],lunch:['Microwaved fish',12,'A crime with a smell.']}],
+meet:['Meetings',{
+email:['Held a meeting that was an email',10,'A short email, at that.'],mute:['“You’re on mute”',3,'Best part of the call.'],over:['Ran over time',7,'Time is a suggestion.'],one:['“One last thing” at the end',9,'There were four.'],talk:['Talked over me',11,'Louder is not righter.'],rep:['Repeated my idea, slower',13,'Genius the second time, apparently.'],circle:['“Let’s circle back”',5,'We are now a roundabout.'],screen:['“Can you see my screen?”',4,'We can. We always can.'],noag:['No agenda',6,'A mystery play in one act.']}],
+home:['Home',{
+dish:['Left it next to the dishwasher',9,'So close. So very close.'],roll:['Finished the roll, told no one',10,'A silent tragedy.'],where:['“Where is the…?” Where it lives.',8,'Eyes were available.'],what:['“What’s for dinner?”',7,'A question, evidently, for me.'],help:['Offered to “help” in their own home',11,'How generous of the co-owner.'],told:['“You should have just asked”',13,'I should have just moved out.'],empty:['Put the empty carton back',9,'For the memories.'],lights:['Left every light on',5,'Visible from space.'],shout:['Shouted from another room',7,'I replied in my head.'],chew:['Chewed. Audibly.',8,'Surround sound.']}],
+road:['Road',{
+signal:['Didn’t signal',7,'Kept us guessing.'],tail:['Tailgated',11,'We should at least have dinner first.'],park:['Parked across two spaces',9,'The car has feelings.'],horn:['Honked 0.2 seconds after green',8,'Reflexes of a hero.'],left:['Camped in the fast lane',8,'Lovely view, presumably.'],thanks:['No thank-you wave',6,'I will remember the plate.'],merge:['Wouldn’t let me merge',9,'Won the trip to the same red light.']}],
+pub:['In public',{
+speaker:['Took a call on speaker',10,'We all think Dana was wrong.'],queue:['Jumped the queue',13,'Clearly a different species.'],door:['Stopped dead in a doorway',8,'A natural place to think.'],slow:['Walked slowly, three abreast',7,'A human roadblock.'],exit:['Boarded before we got off',9,'Physics disagreed.'],seat:['Bag on the seat',6,'I hope it’s comfortable.'],close:['Stood too close behind me',9,'I could name their toothpaste.'],smile:['Told me to smile',15,'I showed teeth.'],music:['Played music without headphones',10,'Nobody requested this set.']}],
+phone:['Phone',{
+k:['Replied “k”',6,'Four years of university.'],voice:['Sent a six-minute voice note',11,'A podcast with no editor.'],call:['Called without texting first',8,'Who raised them?'],seen:['Read it. Said nothing.',9,'Two blue ticks of contempt.'],group:['47 messages in the group chat',8,'Zero decisions.'],late:['“On my way!” (still in the shower)',8,'Travelling in spirit.'],typing:['Typed for ages, then stopped',6,'I saw the dots. I know.'],scroll:['Scrolled while I was talking',11,'I’ll wait. I won’t.']}],
+fam:['Family and friends',{
+tired:['“You look tired”',12,'Thank you. It’s your voice.'],calm:['“Calm down”',15,'Has never once worked.'],horm:['Blamed my hormones',15,'My hormones would like a word.'],age:['“At your age…”',14,'At my age I know where to hide things.'],advice:['Gave advice nobody ordered',9,'Returned to sender.'],oneup:['Had it worse, obviously',8,'Gold medal in suffering.'],weight:['Commented on my plate',13,'It’s called lunch.'],cancel:['Cancelled at the last minute',7,'I was dressed. In real trousers.'],fine:['“I’m fine.” They were not.',7,'Guessing game, no prizes.'],joke:['“It was just a joke”',10,'Do point to the funny part.'],drop:['Turned up unannounced',11,'I live on the floor now, behind the sofa.']}],
+shop:['Shops and services',{
+hold:['“Your call is important to us”',10,'Prove it.'],app:['“You’ll need the app for that”',8,'I need a sandwich.'],form:['Made me fill in the same form twice',9,'For my enjoyment.'],tip:['Screen asked for a tip. Self-checkout.',8,'I tipped myself.'],window:['“Between 8 and 18”',11,'He came at 18:20.'],bot:['Sent me to a chatbot',9,'We are no longer speaking.'],bag:['“Unexpected item in bagging area”',6,'It’s my will to live.']}]};
+const GOOD={wave:['Someone did the thank-you wave',8,'Marry them.'],dishin:['Dishes done, no announcement',14,'Checking for a fever.'],coffee:['Brought me coffee unprompted',15,'Cleared of all past charges.'],canc:['Cancelled plans I didn’t want',15,'The love of my life.'],short:['Meeting ended early',12,'Twelve minutes of pure freedom.'],listen:['Actually listened',12,'Unnerving. Lovely.'],sorry:['Apologised properly',13,'No “if”. No “but”. Framed it.'],alone:['Left me alone',10,'Five stars.']};
+const WHO={partner:'Partner',kids:'Kids',boss:'Boss',colleague:'Colleague',client:'Client',family:'Family',friend:'Friend',neighbour:'Neighbour',driver:'A driver',stranger:'Total stranger',internet:'The internet',every:'Everyone, equally'};
+const RSP={noworries:'Said “no worries” (there were worries)',teeth:'Smiled with teeth only',draft:'Wrote a reply, deleted it',permy:'Sent “per my last email”',sigh:'Sighed so they could hear',mute:'Muted them',walk:'Left the room',car:'Sat in the car for a bit',snack:'Ate something over the sink',said:'Said it out loud, politely',vent:'Told the group chat everything',saint:'Did nothing. I’m a saint.'};
+const REP=[['I told you this already.','As mentioned in my earlier message, the details are below for easy reference.'],['No.','Thanks for thinking of me. I can’t take this on.'],['Your bad planning is not my emergency.','I can start on this tomorrow. If it’s needed sooner, which current task should I pause?'],['Read the email.','The answer is in my message from earlier. Let me know if anything there is unclear.'],['That was my idea.','Glad this is landing. To build on what I suggested earlier, the next step would be…'],['Stop talking over me.','I’d like to finish my point, then I’m keen to hear yours.'],['This meeting is pointless.','Could we settle this by email? I can send a summary with the decision we need.'],['What do you actually want?','To make sure I help with the right thing, what outcome do you need, and by when?'],['That is not my job.','This sits with another team. They’re the best people to help you with it.'],['Do it yourself.','I’m confident you can take this one. I’m happy to look at it once you have a draft.'],['Don’t comment on my body.','I don’t discuss my body. How was your week?'],['I didn’t ask for advice.','Thanks. I’m not looking for solutions right now, I just wanted to share.'],['I’m not calming down.','I’m calm enough to be clear: this isn’t OK with me. Here’s what I need.'],['You live here too.','The kitchen needs doing before eight. Can you take it tonight, start to finish?'],['I don’t want to go.','I won’t make it, but have a great time.'],['It’s 21:00. Go away.','I’ve seen this and will pick it up in working hours tomorrow.']];
+const HI=['Who was it this time?','Go on. Who started it?','Oh good. People again.','Let’s see what they did now.','You were fine until you met them.','Another day, another somebody.','It’s not me. It’s them.'];
+const VER=[[100,'Nobody has ruined it yet','Give it a minute.'],[85,'Suspiciously pleasant','Have you left the house?'],[60,'Mildly surrounded by idiots','Within normal limits. Theirs, not yours.'],[35,'It’s definitely them','A second opinion was not needed.'],[10,'Do not make eye contact','You are being very brave.'],[0,'Running on spite','A renewable resource, luckily.'],[-60,'Patience overdrawn','Bill them.'],[-1e9,'Legally, you’re a volcano','Cancel tomorrow. All of it.']];
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const K=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),D=k=>{const[a,b,c]=k.split('-').map(Number);return new Date(a,b-1,c)};
+const add=(k,n)=>{const d=D(k);d.setDate(d.getDate()+n);return K(d)},diff=(a,b)=>Math.round((D(b)-D(a))/864e5),today=()=>K(new Date()),fd=(k,o)=>D(k).toLocaleDateString('en-GB',o||{weekday:'long',day:'numeric',month:'long'});
+const pl=(n,w)=>n+' '+w+(n===1?'':'s'),copyOf=x=>JSON.parse(JSON.stringify(x)),sg=n=>n<0?'−'+-n:''+n;
+const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return 1}catch{return 0}}};
+const ALL=Object.assign({},...Object.entries(CAT).map(([c,v])=>Object.fromEntries(Object.entries(v[1]).map(([k,o])=>[k,[...o,c]]))));
+
+/* data: S.days[date]={t,c:{offence:count},o:[order],g:{refund:count},w:offender,r:{response:1}}; S.mine = own offences */
+const blank=()=>({days:{},mine:{},w:0});const who='local';let S=Object.assign(blank(),LS.get('notme:'+who));
+let sel=today(),last=sel,cat='usual',price=8,full=false,past=[],fresh='';
+const day=()=>S.days[sel]||{},cache=()=>{if(!LS.set('notme:'+who,S))toast('Could not save on this device.')};
+function mark(){cache();}
+function change(fn){const k=sel;past.push([k,copyOf(S.days[k]||{})]);if(past.length>40)past.shift();const d=S.days[k]=S.days[k]||{};fn(d);d.t=Date.now();mark(k.slice(0,7))}
+const off=id=>ALL[id]||(S.mine[id]?[S.mine[id].n,S.mine[id].p,'Custom charge. Well deserved.','mine']:null);
+const spent=d=>Object.entries(d?.c||{}).reduce((a,[k,n])=>a+(off(k)?.[1]||0)*n,0),back=d=>Object.entries(d?.g||{}).reduce((a,[k,n])=>a+(GOOD[k]?.[1]||0)*n,0);
+const left=d=>Math.min(100,100-spent(d)+back(d)),crimes=d=>Object.values(d?.c||{}).reduce((a,b)=>a+b,0),ver=d=>crimes(d)?VER.slice(1).find(v=>left(d)>=v[0]):VER[0];
+const lines=d=>{const o=(d.o||[]).filter(k=>d.c?.[k]);for(const k in d.c||{})if(!o.includes(k))o.push(k);return o.filter(off).map(k=>({k,n:d.c[k],x:off(k)}))};
+function tally(n,from=0){const t={},w={},c={},wd=Array(7).fill(0);let N=0,z=0;for(let i=from;i<n;i++){const k=add(today(),-i),d=S.days[k];if(!d)continue;if(crimes(d))z++;if(d.w)w[d.w]=(w[d.w]||0)+1;for(const q in d.c||{}){const o=off(q);if(!o)continue;t[q]=(t[q]||0)+d.c[q];c[o[3]]=(c[o[3]]||0)+d.c[q];wd[D(k).getDay()]+=d.c[q];N+=d.c[q]}}return{t:Object.entries(t).sort((a,b)=>b[1]-a[1]),w:Object.entries(w).sort((a,b)=>b[1]-a[1]),c,wd,N,z}}
+
+/* today */
+const chip=(a,v,t,on)=>`<button class="ch" data-a="${a}" data-v="${v}" aria-pressed="${!!on}">${E(t)}</button>`;
+const item=(id,x,n,a,good)=>`<div class="${n?good?'good':'on':''}"><button class="a" data-a="${a}" data-v="${id}" aria-label="${E(x[0])}, ${good?'plus':'minus'} ${x[1]}${n?', logged '+n+' times':''}"><span>${E(x[0])}</span><span>${n>1?n+'× ':''}${good?'+':'−'}${x[1]}</span></button>${n?`<button class="m" data-a="${a}0" data-v="${id}" aria-label="Remove one: ${E(x[0])}">−</button>`:''}</div>`;
+function drawRc(){const d=day(),L=lines(d),G=Object.entries(d.g||{}).filter(e=>GOOD[e[0]]),l=left(d),v=ver(d),show=full||L.length<=5?L:L.slice(-5);
+  $('rcp').innerHTML=`<h2 class="c">It’s not me</h2><p class="c">${fd(sel,{weekday:'short',day:'numeric',month:'short',year:'numeric'})}<br>Served by: ${d.w?E(WHO[d.w]):'people, generally'}</p><hr><div class="ln"><span>Patience, opening</span><b>100</b></div>${show.length<L.length?`<button data-a="full" style="text-decoration:underline">Show ${pl(L.length-show.length,'earlier charge')}</button>`:''}${show.map(q=>`<div class="ln${q.k===fresh?' new':''}"><span>${q.n>1?q.n+'× ':''}${E(q.x[0])}</span><b>−${q.x[1]*q.n}</b><small>${E(q.x[2])}</small></div>`).join('')}${G.map(([k,n])=>`<div class="ln"><span>REFUND ${n>1?n+'× ':''}${E(GOOD[k][0])}</span><b>+${GOOD[k][1]*n}</b></div>`).join('')}<hr><div class="ln tot"><span>Patience left</span><b class="${l<0?'neg':''}">${sg(l)}</b></div><div class="bar" aria-hidden="true"><i style="width:${Math.max(0,l)}%"></i></div><div class="stamp">${v[1]}</div><p class="c">${v[2]}</p>`;$('un').disabled=!past.length;$('un').style.opacity=past.length?1:.45}
+function drawOf(){const d=day(),t=tally(60,1).t.filter(e=>!S.mine[e[0]]?.del).slice(0,10).map(e=>e[0]),usual=[...new Set([...t,'calm','email','dish','speaker','queue','voice','replyall','hold','signal','horm'])].slice(0,10);
+  const mine=Object.keys(S.mine).filter(k=>!S.mine[k].del);$('cats').innerHTML=[['usual','Usual suspects'],...Object.entries(CAT).map(([k,v])=>[k,v[0]]),['mine','My own']].map(([k,t])=>chip('cat',k,t,cat===k)).join('');
+  const ids=cat==='usual'?usual:cat==='mine'?mine:Object.keys(CAT[cat][1]);$('of').innerHTML=ids.map(k=>item(k,off(k),d.c?.[k]||0,'hit')).join('')+(cat==='mine'&&mine.length?`<div><button class="a" data-a="trim">Remove one of mine from the list</button></div>`:'');
+  $('add').hidden=cat!=='mine';$('ap').innerHTML=[[3,'Petty'],[8,'Rude'],[12,'Unforgivable'],[15,'See you in court']].map(([v,t])=>chip('pr',v,t,price===v)).join('')}
+function drawDay(){const d=day(),T=today();$('hi').textContent=sel===T?HI[D(sel).getDay()]:fd(sel);$('sub').textContent=sel===T?fd(sel)+'. You start with 100 points of patience. Other people spend them.':'Reopening an old case. Good. Hold on to it.';$('nx').disabled=sel>=T;$('nx').style.opacity=sel>=T?.45:1;
+  drawRc();drawOf();$('who').innerHTML=Object.entries(WHO).map(([k,t])=>chip('who',k,t,d.w===k)).join('');$('rsp').innerHTML=Object.entries(RSP).map(([k,t])=>chip('rsp',k,t,d.r?.[k])).join('');$('good').innerHTML=Object.entries(GOOD).map(([k,x])=>item(k,x,d.g?.[k]||0,'ref',1)).join('')}
+
+/* evidence */
+const AREA={work:'Teamwork',meet:'Respect for time',home:'Household contribution',road:'Driving',pub:'Spatial awareness',phone:'Communication',fam:'Tact',shop:'Service',mine:'Special projects'};
+const grade=n=>!n?['Not observed','No data. Enjoy it.']:n<3?['Needs improvement','Shows promise, then speaks.']:n<8?['Poor','Feedback was given, by sighing.']:n<16?['Alarming','Has not read the handbook. Any handbook.']:['Escorted from the building','Access card revoked.'];
+const review=()=>{const r=tally(30);return Object.entries(AREA).filter(([k])=>k!=='mine'||r.c.mine).map(([k,n])=>[n,r.c[k]||0,...grade(r.c[k]||0)])};
+const bars=(L,name,u,e)=>L.length?L.map(([k,n])=>`<div><p><span>${E(name(k))}</span><span>${pl(n,u)}</span></p><i style="width:${n/L[0][1]*100}%"></i></div>`).join(''):`<p>${e}</p>`;
+function drawEv(){const T=today(),hit=Object.keys(S.days).filter(k=>k<=T&&crimes(S.days[k])).sort().at(-1),n=hit?diff(hit,T):null,r=tally(30);
+  $('dn').textContent=n??'?';$('ds').textContent=n==null?'Nothing on file. Either you live alone or you haven’t started.':n===0?'It was today. Of course it was today.':n<3?'Fragile, but we’re proud.':'Are you on an island?';
+  const s=add(T,-28-(D(T).getDay()+6)%7);$('cal').innerHTML=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x=>`<span>${x}</span>`).join('')+Array.from({length:35},(_,i)=>{const k=add(s,i),d=S.days[k];if(k>T)return'<span></span>';const l=left(d),h=d&&(crimes(d)||d.g||d.w)?crimes(d)?l>=60?1:l>=20?2:l>=0?3:4:0:'';return`<button data-a="open" data-v="${k}" data-h="${h}" aria-label="${fd(k)}: ${h===''?'not logged':sg(l)+' patience left'}">${D(k).getDate()}</button>`}).join('');
+  $('top').innerHTML=bars(r.t.slice(0,7),k=>off(k)[0],'time','No offences in 30 days. Tap a few on the Today page and this turns into a case.')+(r.N>=10?`<p>Worst day of the week: <b>${['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][r.wd.indexOf(Math.max(...r.wd))]}</b>. ${pl(r.N,'offence')} over ${pl(r.z,'day')}.</p>`:'');
+  $('wt').innerHTML=bars(r.w.slice(0,6),k=>WHO[k]||'Unknown','win','Pick an offender of the day and the leaderboard begins. There are no prizes.');
+  $('rev').innerHTML=`<p>Employee: Other people. Period: last 30 days.</p><br>${review().map(x=>`<div><span>${x[0]}: <b>${x[2]}</b></span><span>${x[1]?pl(x[1],'offence')+'. ':''}${x[3]}</span></div>`).join('')}<div><span>${r.N?'Raise denied.':'Probation continues.'}</span></div>`;priv()}
+function priv(){$('priv').textContent='Your log is saved on this device only. No account, no server, no ads. Back it up now and then: clearing browser data or changing phones deletes it.'}
+
+/* receipt as a picture */
+async function picture(){await Promise.all(['700 34px "Courier Prime"','400 34px "Courier Prime"','400 70px Shrikhand'].map(f=>document.fonts.load(f).catch(()=>{})));
+  const d=day(),L=lines(d),G=Object.entries(d.g||{}).filter(e=>GOOD[e[0]]),W=1080,M=90,X=150,R=W-X,c=document.createElement('canvas'),g=c.getContext('2d'),ops=[];let y=190;
+  const wrap=(t,w,f)=>{g.font=f;const o=[];let l='';for(const q of t.split(' ')){if(l&&g.measureText(l+' '+q).width>w){o.push(l);l=q}else l=l?l+' '+q:q}o.push(l);return o};
+  const txt=(t,x,f,col,al)=>{const Y=y;ops.push(()=>{g.font=f;g.fillStyle=col||'#26040f';g.textAlign=al||'left';g.fillText(t,x,Y)})},C='"Courier Prime",monospace',dash=()=>{const Y=y-14;ops.push(()=>{g.strokeStyle='#26040f';g.lineWidth=3;g.setLineDash([12,9]);g.beginPath();g.moveTo(X,Y);g.lineTo(R,Y);g.stroke();g.setLineDash([])});y+=38};
+  const line=(t,p,s)=>{wrap(t,R-X-130,'700 34px '+C).forEach((q,i)=>{txt(q,X,'700 34px '+C);if(!i)txt(p,R,'700 34px '+C,'','right');y+=40});if(s)for(const q of wrap(s,R-X-60,'400 29px '+C)){txt(q,X,'400 29px '+C,'#7a4056');y+=36}y+=14};
+  txt('It’s not me',W/2,'400 92px Shrikhand,serif','','center');y+=60;txt(fd(sel,{weekday:'short',day:'numeric',month:'short',year:'numeric'}),W/2,'400 32px '+C,'','center');y+=42;txt('Served by: '+(d.w?WHO[d.w]:'people, generally'),W/2,'400 32px '+C,'','center');y+=58;dash();line('Patience, opening','100');
+  for(const q of L)line((q.n>1?q.n+'× ':'')+q.x[0],'−'+q.x[1]*q.n,q.x[2]);for(const[k,n]of G)line('REFUND '+(n>1?n+'× ':'')+GOOD[k][0],'+'+GOOD[k][1]*n);y+=8;dash();y+=14;
+  const l=left(d),v=ver(d);txt('Patience left',X,'700 48px '+C);txt(sg(l),R,'700 56px '+C,l<0?'#cf0029':'','right');y+=110;
+  const V=wrap(v[1],560,'400 50px Shrikhand,serif'),sy=y,sh=V.length*56+44;ops.push(()=>{g.save();g.translate(W/2,sy+sh/2-30);g.rotate(-.06);g.font='400 50px Shrikhand,serif';const w=Math.max(...V.map(q=>g.measureText(q).width))+70;g.strokeStyle=g.fillStyle='#cf0029';g.lineWidth=8;g.strokeRect(-w/2,-sh/2,w,sh);g.textAlign='center';V.forEach((q,i)=>g.fillText(q,0,-sh/2+66+i*56));g.restore()});y+=sh+62;
+  for(const q of wrap(v[2],R-X,'400 32px '+C)){txt(q,W/2,'400 32px '+C,'','center');y+=40}
+  const end=y+40;c.width=W;c.height=end+100;g.fillStyle='#ffb0d0';g.fillRect(0,0,W,c.height);g.fillStyle='#fffdfc';g.beginPath();g.moveTo(M,70);g.lineTo(W-M,70);g.lineTo(W-M,end);for(let i=1;i<=30;i++)g.lineTo(W-M-i*30,end+(i%2?26:0));g.closePath();g.fill();ops.forEach(f=>f());
+  return new Promise(r=>c.toBlob(r,'image/png'))}
+const link=(n,b)=>{const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4)};
+async function give(n,b){link(n,b);return true}
+let img=null;async function share(){img=await picture();const u=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(img)}),file=new File([img],'its-not-me.png',{type:'image/png'}),can=navigator.canShare?.({files:[file]});
+  $('dlg').innerHTML=`<div class="st"><img src="${u}" alt="Today’s receipt as a picture"><div class="row"><button class="p" data-a="png">Save picture</button>${can?'<button class="p" data-a="snd">Share</button>':''}<button class="o" data-a="x">Close</button></div><p class="s" id="dst">Post it. They’ll never suspect it’s about them.</p></div>`;$('dlg').showModal()}
+
+let tt=0;function toast(t){$('toast').textContent=t;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,2600)}
+const copy=(t,ok)=>navigator.clipboard.writeText(t).then(()=>toast(ok),()=>toast('This browser won’t let me copy. Add it to the list.'));
+const bump=(g,k,n)=>change(d=>{d[g]=d[g]||{};const v=Math.min(99,(d[g][k]||0)+n);v>0?d[g][k]=v:delete d[g][k];if(g==='c'){d.o=(d.o||[]).filter(x=>x!==k);if(v>0)d.o.push(k)}});
+let sure=false,trim=false;
+const keep=f=>{const a=document.activeElement,s=a?.dataset?.a&&`[data-a="${a.dataset.a}"][data-v="${a.dataset.v}"]`,x=$('cats').scrollLeft;f();$('cats').scrollLeft=x;if(s)document.querySelector(s)?.focus({preventScroll:true})};
+const act={day(b){sel=add(sel,+b.dataset.n);if(sel>today())sel=today();full=false;drawDay()},open(b){sel=b.dataset.v;full=false;location.hash='today'},
+hit(b){const k=b.dataset.v,o=off(k);if(trim){trim=false;S.mine[k].del=true;S.mine[k].t=Date.now();mark('me');keep(drawDay);return toast('Removed. Past charges still stand.')}bump('c',k,1);fresh=k;keep(drawDay);fresh='';toast(`−${o[1]}  ${o[2]}`)},hit0(b){bump('c',b.dataset.v,-1);keep(drawDay);toast('Charge dropped. You’re too kind.')},
+ref(b){const k=b.dataset.v;bump('g',k,1);keep(drawDay);toast(`+${GOOD[k][1]}  ${GOOD[k][2]}`)},ref0(b){bump('g',b.dataset.v,-1);keep(drawDay)},
+cat(b){cat=b.dataset.v;trim=false;keep(drawOf)},pr(b){price=+b.dataset.v;keep(drawOf)},trim(){trim=true;toast('Tap the one to remove.')},full(){full=true;drawRc()},
+who(b){const v=b.dataset.v;change(d=>d.w===v?delete d.w:d.w=v);keep(drawDay);if(day().w===v)toast('Noted. '+WHO[v]+', in writing.')},rsp(b){const v=b.dataset.v;change(d=>{d.r=d.r||{};d.r[v]?delete d.r[v]:d.r[v]=1});keep(drawDay);if(day().r[v])toast(v==='saint'?'Sainthood pending.':'Reasonable. Very reasonable.')},
+undo(){const p=past.pop();if(!p)return;S.days[p[0]]=p[1];p[1].t=Date.now();sel=p[0];mark(sel.slice(0,7));drawDay()},
+share,async png(){try{$('dst').textContent=await give('its-not-me-'+sel+'.png',img)?'Saved.':'Saving isn’t available here. Press and hold the picture instead.'}catch{$('dst').textContent='Not saved. Press and hold the picture instead.'}},snd(){navigator.share({files:[new File([img],'its-not-me.png',{type:'image/png'})]}).catch(()=>{})},x(){$('dlg').close()},
+crev(){copy('Humanity’s performance review, last 30 days\n\n'+review().map(x=>`${x[0]}: ${x[2]}. ${x[3]}`).join('\n')+'\n\nRaise denied.','Copied. Send it to everyone.')},rep(b){copy(REP[b.dataset.v][1],'Copied. So mature of you.')},
+async exp(){try{toast(await give('its-not-me-backup.json',new Blob([JSON.stringify({days:S.days,mine:S.mine})],{type:'application/json'}))?'Evidence secured.':'Saving isn’t available here.')}catch{toast('Backup not saved.')}},imp(){$('fi').click()},
+wipe(){if(!sure){sure=true;$('wp').textContent='Tap again to forgive everyone, permanently';return}sure=false;$('wp').textContent='Delete everything';S=blank();S.w=Date.now();past=[];cache();draw();toast('All forgiven. Until tomorrow.')}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)act[b.dataset.a]?.(b)});
+$('add').addEventListener('submit',e=>{e.preventDefault();const n=$('an').value.trim();if(!n)return toast('Name the crime first.');const id='u'+Date.now().toString(36);S.mine[id]={n,p:price,t:Date.now()};mark('me');$('an').value='';bump('c',id,1);fresh=id;drawDay();fresh='';toast('Listed and charged.')});
+$('fi').addEventListener('change',async e=>{try{const j=JSON.parse(await e.target.files[0].text()),t=Date.now();if(!j.days)throw 0;const ok=/^\d{4}-\d\d-\d\d$/,cnt=(o,has)=>Object.fromEntries(Object.entries(o||{}).filter(([k,n])=>has(k)&&Number.isInteger(n)&&n>0&&n<100));
+  for(const k in j.mine||{}){const m=j.mine[k];if(/^u\w+$/.test(k)&&m&&!S.mine[k])S.mine[k]={n:String(m.n).slice(0,60),p:[3,8,12,15].includes(m.p)?m.p:8,t,...(m.del?{del:true}:{})}}
+  for(const k in j.days)if(ok.test(k)&&(j.days[k].t||0)>(S.days[k]?.t||0)){const d=j.days[k],c=cnt(d.c,x=>!!off(x));S.days[k]={t,c,o:(Array.isArray(d.o)?d.o:[]).filter(x=>c[x]),g:cnt(d.g,x=>x in GOOD),r:cnt(d.r,x=>x in RSP),...(d.w in WHO?{w:d.w}:{})};mark(k.slice(0,7))}mark('me');draw();toast('Evidence restored.')}catch{toast('That file is not a backup. Typical.')}e.target.value=''});
+$('rp').innerHTML=REP.map((r,i)=>`<div><q>${r[0]}</q><p>${r[1]}</p><button class="o" data-a="rep" data-v="${i}" style="justify-self:start">Copy</button></div>`).join('');
+let cur='';function draw(){const h=['today','evidence','replies'].includes(location.hash.slice(1))?location.hash.slice(1):'today';for(const v of['today','evidence','replies'])$(v).hidden=v!==h;document.querySelectorAll('#tabs a').forEach(a=>a.hash==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(h==='today')drawDay();if(h==='evidence')drawEv();if(cur&&cur!==h)scrollTo(0,0);cur=h}
+addEventListener('hashchange',draw);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&today()!==last){if(sel===last)sel=today();last=today();if(document.activeElement?.tagName!=='INPUT')draw()}});
+draw();navigator.storage?.persist?.().catch(()=>{});
+addEventListener('storage',e=>{if(e.key==='notme:'+who&&e.newValue){S=Object.assign(blank(),JSON.parse(e.newValue));past=[];if(document.activeElement?.tagName!=='INPUT')draw()}});
+if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
+}
+</script></body></html>
