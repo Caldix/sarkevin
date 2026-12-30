@@ -5,7 +5,7 @@
 <meta name="description" content="Tap what people did today and get an itemised receipt. You start with 100 points of patience. Other people spend them.">
 <meta property="og:type" content="website"><meta property="og:title" content="It's not me. I have receipts."><meta property="og:description" content="You start each day with 100 points of patience. Other people spend them.">
 <meta property="og:url" content="https://USERNAME.github.io/receipts/"><meta property="og:image" content="https://USERNAME.github.io/receipts/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'self' 'unsafe-inline';style-src 'self' 'unsafe-inline';img-src 'self' data: blob:;object-src 'none';base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'self' 'unsafe-inline' https://gc.zgo.at;style-src 'self' 'unsafe-inline';img-src 'self' data: blob: https://caldix.goatcounter.com;connect-src 'self' https://caldix.goatcounter.com;object-src 'none';base-uri 'none'">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#ffb0d0"><meta name="apple-mobile-web-app-title" content="It's not me">
 <style>
 @font-face{font-family:Shrikhand;font-display:swap;src:url(shrikhand.woff2) format("woff2")}
@@ -196,4 +196,5 @@ draw();navigator.storage?.persist?.().catch(()=>{});
 addEventListener('storage',e=>{if(e.key==='notme:'+who&&e.newValue){S=Object.assign(blank(),JSON.parse(e.newValue));past=[];if(document.activeElement?.tagName!=='INPUT')draw()}});
 if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
 }
-</script></body></html>
+</script><script data-goatcounter="https://caldix.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
